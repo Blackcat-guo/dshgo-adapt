@@ -1,0 +1,81 @@
+{
+  "name": "local-dshgo-adapt",
+  "version": "0.3.0",
+  "private": true,
+  "description": "让 DSH 插件自适配成 DSH-GO 原生插件：一键在 DSH-GO 适配与 DSH Web 原样间切换，可选择参与适配的插件，崩溃或重启后自动恢复一致状态。",
+  "type": "module",
+  "main": "lib/index.js",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "dsh": ">=0.2.1-rc.2 <0.3.0-0 || >=0.3.0-alpha.1 <0.4.0-0"
+  },
+  "dshGo": {
+    "v": 1,
+    "title": {
+      "zh": "DSH插件适配器",
+      "en": "DSH→GO Adapter"
+    },
+    "icon": "plugin",
+    "contributes": {
+      "composer.actions": [
+        {
+          "id": "adapt-open",
+          "label": {
+            "zh": "插件适配",
+            "en": "Adapter"
+          },
+          "icon": "plugin"
+        },
+        {
+          "id": "mode-switch",
+          "label": {
+            "zh": "切换模式",
+            "en": "Switch"
+          },
+          "icon": "refresh"
+        }
+      ],
+      "composer.strip": [
+        {
+          "id": "adapt-strip",
+          "icon": "plugin",
+          "text": {
+            "zh": "DSH插件适配",
+            "en": "DSH Adapt"
+          },
+          "panel": "adapt"
+        }
+      ],
+      "panels": [
+        {
+          "id": "adapt",
+          "title": {
+            "zh": "插件适配",
+            "en": "Adapter"
+          },
+          "icon": "plugin",
+          "placement": [
+            "features",
+            "session.tab"
+          ]
+        },
+        {
+          "id": "settings",
+          "title": {
+            "zh": "适配设置",
+            "en": "Settings"
+          },
+          "icon": "settings",
+          "placement": [
+            "features",
+            "session.tab"
+          ]
+        }
+      ]
+    }
+  }
+}
