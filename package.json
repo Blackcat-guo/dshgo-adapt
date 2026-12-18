@@ -1,6 +1,6 @@
 {
   "name": "local-dshgo-adapt",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "description": "让 DSH 插件自适配成 DSH-GO 原生插件：一键在 DSH-GO 适配与 DSH Web 原样间切换，可选择参与适配的插件，崩溃或重启后自动恢复一致状态。",
   "type": "module",
@@ -8,6 +8,12 @@
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-settings"
+      ],
+      "platform": "web"
     }
   },
   "engines": {
@@ -77,5 +83,10 @@
         }
       ]
     }
+  },
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json"
   }
 }
